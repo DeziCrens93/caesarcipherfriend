@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .hidden-box {
+            background: #f0f0f0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .hidden-box:hover {
+            background: #e8f4f8;
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        
+        .content {
+            font-size: 1.2em;
+            color: #333;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        
+        .reveal-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        .reveal-btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Caesar Cipher</h1>
+        
+        <div class="hidden-box" id="nameBox">
+            <div class="label">WHO</div>
+            <div class="content" id="nameContent">EUXWXV</div>
+        </div>
+        
+        <div class="hidden-box" id="alphabetBox">
+            <div class="label">KEY</div>
+            <div class="content" id="alphabetContent">••••••••••••••••••••••••••</div>
+        </div>
+        
+        <button class="reveal-btn" onclick="revealAll()">Reveal All</button>
+    </div>
+
+    <script>
+        // Hidden variables
+        const shiftValue = 3;
+        const encryptedName = "EUXWXV";
+        const hoverVariable = "abcdefghijklmnopqrstuvwxyz";
+        
+        // Decrypt function
+        function decryptCaesar(encrypted, shift) {
+            const alphabet = "abcdefghijklmnopqrstuvwxyz";
+            return encrypted
+                .toLowerCase()
+                .split('')
+                .map(char => {
+                    if (!alphabet.includes(char)) return char;
+                    const index = alphabet.indexOf(char);
+                    const decryptedIndex = (index - shift + alphabet.length) % alphabet.length;
+                    return alphabet[decryptedIndex];
+                })
+                .join('');
+        }
+        
+        // Decrypt the name
+        const decryptedName = decryptCaesar(encryptedName, shiftValue);
+        
+        // Hover effects
+        document.getElementById('nameBox').addEventListener('mouseover', function() {
+            document.getElementById('nameContent').textContent = decryptedName.toUpperCase();
+        });
+        
+        document.getElementById('nameBox').addEventListener('mouseout', function() {
+            document.getElementById('nameContent').textContent = encryptedName;
+        });
+        
+        document.getElementById('alphabetBox').addEventListener('mouseover', function() {
+            document.getElementById('alphabetContent').textContent = hoverVariable;
+        });
+        
+        document.getElementById('alphabetBox').addEventListener('mouseout', function() {
+            document.getElementById('alphabetContent').textContent = '••••••••••••••••••••••••••';
+        });
+        
+        // Reveal all function
+        function revealAll() {
+            document.getElementById('nameContent').textContent = decryptedName.toUpperCase();
+            document.getElementById('alphabetContent').textContent = hoverVariable;
+        }
+    </script>
+</body>
+</html>
